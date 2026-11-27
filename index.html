@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080912">
+  <meta name="description" content="Boxes Music Generator — a futuristic browser-based beat and melody studio.">
+  <title>Boxes Music Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Boxes Music Generator home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>BOXES<span class="brand-light"> / MUSIC</span></span></a>
+    <div class="project-name"><span class="live-dot"></span><span id="projectTitle">UNTITLED SESSION</span><span class="save-state" id="saveState">ALL CHANGES SAVED</span></div>
+    <div class="top-actions"><button class="ghost-btn" id="newBtn">＋ New</button><button class="ghost-btn" id="saveBtn">Save project</button><button class="primary-btn" id="exportBtn">↓ Export WAV</button></div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-tab="beat"><span>▦</span> Beat sequencer <kbd>01</kbd></button>
+      <button class="nav-item" data-tab="melody"><span>⌁</span> Melody grid <kbd>02</kbd></button>
+      <div class="side-divider"></div>
+      <div class="side-label">YOUR SOUND</div>
+      <div class="sound-card"><div class="sound-icon purple">◈</div><div><b>Neon kit</b><small>Electronic / 808</small></div><span class="sound-status"></span></div>
+      <div class="sound-card"><div class="sound-icon blue">∿</div><div><b>Glass synth</b><small>Polyphonic / Sine</small></div><span class="sound-status"></span></div>
+      <div class="side-divider"></div>
+      <div class="side-label">QUICK TOOLS</div>
+      <button class="tool-link" id="randomBtn">✳ &nbsp; Generate a pattern</button>
+      <button class="tool-link" id="clearBtn">⌫ &nbsp; Clear arrangement</button>
+      <div class="sidebar-bottom"><div class="avatar">B</div><div><b>BOXES STUDIO</b><small>LOCAL WORKSPACE</small></div><span class="version">v1.0</span></div>
+    </aside>
+    <section class="main-panel">
+      <div class="hero-row"><div><div class="eyebrow">CREATIVE AUDIO WORKSTATION <span>● ONLINE</span></div><h1>Make some <em>noise.</em></h1><p class="subhead">Build a rhythm. Find a feeling. Make it yours.</p></div><div class="session-chip"><span class="chip-icon">◷</span><div><small>SESSION LENGTH</small><b id="sessionLength">00:00</b></div></div></div>
+      <section class="transport panel-card">
+        <div class="transport-main"><button class="play-btn" id="playBtn" aria-label="Play"><span id="playGlyph">▶</span></button><button class="stop-btn" id="stopBtn" aria-label="Stop">■</button><div class="transport-divider"></div><div class="tempo-control"><label for="bpm">TEMPO</label><div class="tempo-value"><input id="bpm" type="number" min="40" max="220" value="120"><span>BPM</span></div></div><div class="transport-divider"></div><div class="swing-control"><label for="swing">SWING <b id="swingValue">0%</b></label><input id="swing" type="range" min="0" max="60" value="0"></div></div>
+        <div class="transport-right"><div class="master-label">MASTER</div><span class="volume-icon">◖</span><input id="masterVolume" type="range" min="0" max="100" value="78"><b id="volumeValue">78%</b></div>
+      </section>
+      <section class="panel-card sequencer-card" id="beatPanel">
+        <div class="section-heading"><div><div class="section-kicker">01 / RHYTHM DESIGN</div><h2>Beat sequencer</h2></div><div class="section-actions"><span class="step-count">16 STEPS</span><button class="small-btn" id="clearBeatBtn">Clear</button></div></div>
+        <div class="sequence-wrap"><div class="track-labels"><div class="track-head">TRACK</div><div class="track-label"><span class="track-dot kick"></span><span>KICK</span><small>01</small></div><div class="track-label"><span class="track-dot snare"></span><span>SNARE</span><small>02</small></div><div class="track-label"><span class="track-dot hat"></span><span>HI-HAT</span><small>03</small></div><div class="track-label"><span class="track-dot clap"></span><span>CLAP</span><small>04</small></div></div><div class="steps-area"><div class="step-numbers" id="stepNumbers"></div><div id="drumTracks"></div></div></div>
+        <div class="sequencer-footer"><span><i class="legend-dot"></i> ACTIVE STEP <i class="legend-play"></i> PLAYHEAD</span><span id="activeStepLabel">STEP 01 / 16</span></div>
+      </section>
+      <section class="panel-card melody-card hidden" id="melodyPanel">
+        <div class="section-heading"><div><div class="section-kicker">02 / NOTE DESIGN</div><h2>Melody grid</h2></div><div class="section-actions"><span class="step-count">C MINOR · 2 OCTAVES</span><button class="small-btn" id="clearMelodyBtn">Clear</button></div></div>
+        <div class="piano-wrap"><div class="piano-labels" id="pianoLabels"></div><div class="piano-grid" id="pianoGrid"></div></div>
+        <div class="melody-footer"><span>CLICK CELLS TO ADD / REMOVE NOTES</span><span>16 STEPS · 1 BAR</span></div>
+      </section>
+      <section class="panel-card controls-card">
+        <div class="section-heading"><div><div class="section-kicker">03 / SOUND SHAPING</div><h2>Sound controls</h2></div><span class="step-count">MASTER CHANNEL</span></div>
+        <div class="controls-grid">
+          <div class="control-block"><div class="control-top"><label for="kickTone">KICK PITCH</label><b id="kickToneVal">55 Hz</b></div><input id="kickTone" type="range" min="35" max="100" value="55"><small>Low-end fundamental</small></div>
+          <div class="control-block"><div class="control-top"><label for="decay">KICK DECAY</label><b id="decayVal">180 ms</b></div><input id="decay" type="range" min="80" max="500" value="180"><small>Transient length</small></div>
+          <div class="control-block"><div class="control-top"><label for="hatTone">HI-HAT TONE</label><b id="hatToneVal">8.0 kHz</b></div><input id="hatTone" type="range" min="3000" max="14000" step="100" value="8000"><small>High frequency color</small></div>
+          <div class="control-block"><div class="control-top"><label for="synthWave">SYNTH WAVE</label></div><select id="synthWave"><option value="sine">Sine — soft</option><option value="triangle" selected>Triangle — glass</option><option value="sawtooth">Saw — bright</option><option value="square">Square — retro</option></select><small>Melody oscillator shape</small></div>
+        </div>
+      </section>
+      <footer class="footer-note"><span>BOXES MUSIC GENERATOR</span><span>MADE FOR THE LOVE OF SOUND <b>✳</b></span></footer>
+    </section>
+  </main>
+  <input type="file" id="loadInput" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
