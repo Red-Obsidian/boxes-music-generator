@@ -35,6 +35,3 @@ Only load code you trust. Plugins run as JavaScript in the page. Desktop VST/AU 
 
 ## Project file notes
 Session JSON stores arrangement and editor state. Audio files are not embedded in the project JSON, so re-import source audio after loading a session. Use WAV export to render an audio mix.
-
-## License
-MIT
